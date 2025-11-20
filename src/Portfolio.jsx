@@ -12,14 +12,14 @@ const Portfolio = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const loadingCompleteRef = useRef(false);
 
-  const texts = ['MERN Stack Architect', 'Full-Stack Engineer', 'API Design Expert', 'Real-time Systems', 'Database Optimizer', 'Problem Solver'];
+  const texts = ['Frontend Developer', 'UI/UX Enthusiast', 'React Specialist', 'Responsive Design Expert', 'Web Designer', 'Creative Problem Solver'];
 
   const themes = {
-    neon: { primary: '#ffffff', secondary: '#d1d5db', glow: 'rgba(255, 255, 255, 0.15)' },
-    matrix: { primary: '#e5e7eb', secondary: '#9ca3af', glow: 'rgba(229, 231, 235, 0.15)' },
-    cyberpunk: { primary: '#f3f4f6', secondary: '#d1d5db', glow: 'rgba(243, 244, 246, 0.15)' },
-    aurora: { primary: '#ffffff', secondary: '#e5e7eb', glow: 'rgba(255, 255, 255, 0.15)' },
-    quantum: { primary: '#f9fafb', secondary: '#d1d5db', glow: 'rgba(249, 250, 251, 0.15)' }
+    neon: { primary: '#9ca3af', secondary: '#6b7280', glow: 'rgba(156, 163, 175, 0.15)' },
+    matrix: { primary: '#9ca3af', secondary: '#6b7280', glow: 'rgba(156, 163, 175, 0.15)' },
+    cyberpunk: { primary: '#9ca3af', secondary: '#6b7280', glow: 'rgba(156, 163, 175, 0.15)' },
+    aurora: { primary: '#9ca3af', secondary: '#6b7280', glow: 'rgba(156, 163, 175, 0.15)' },
+    quantum: { primary: '#9ca3af', secondary: '#6b7280', glow: 'rgba(156, 163, 175, 0.15)' }
   };
 
   useEffect(() => {
@@ -134,35 +134,6 @@ const Portfolio = () => {
     </div>
   );
 
-  const ControlPanel = () => (
-    <div className="fixed top-20 right-4 md:right-6 z-50 bg-black/95 backdrop-blur-xl rounded-xl p-3 md:p-4 border border-gray-900/50 shadow-2xl transition-all duration-500">
-      <div className="text-xs font-bold mb-2 md:mb-3 tracking-wider" style={{ color: themes[currentTheme].primary }}>
-        🎨 THEME
-      </div>
-      <select
-        value={currentTheme}
-        onChange={(e) => setCurrentTheme(e.target.value)}
-        className="w-full px-3 md:px-4 py-2 md:py-2.5 rounded-lg text-xs md:text-sm bg-gray-950/90 text-white border-2 border-gray-900 focus:outline-none focus:border-gray-700 transition-all duration-500 cursor-pointer hover:bg-gray-900 font-medium"
-        style={{ minWidth: '140px' }}
-      >
-        <option value="neon">✨ Neon Cyan</option>
-        <option value="matrix">🟢 Matrix</option>
-        <option value="cyberpunk">💖 Cyberpunk</option>
-        <option value="aurora">💙 Aurora</option>
-        <option value="quantum">🌊 Quantum</option>
-      </select>
-      <div className="mt-2 md:mt-3 pt-2 md:pt-3 border-t border-gray-900/50">
-        <div className="flex items-center gap-2 text-xs text-gray-500">
-          <div 
-            className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full animate-pulse" 
-            style={{ backgroundColor: themes[currentTheme].primary }}
-          ></div>
-          <span className="hidden md:inline">Active</span>
-        </div>
-      </div>
-    </div>
-  );
-
   const ScrollProgress = () => (
     <div className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
       <div 
@@ -178,64 +149,64 @@ const Portfolio = () => {
 
   const projects = [
     {
-      title: "Enterprise E-Commerce Platform",
-      description: "Architected scalable e-commerce system handling 10K+ concurrent users with microservices architecture. Implemented real-time inventory sync, Stripe payment gateway with webhook validation, Redis caching for 40% faster load times, and comprehensive error boundaries for zero-downtime deployment.",
-      tech: ["React", "Node.js", "Express", "MongoDB", "Redis", "Stripe", "JWT", "Docker"],
-      features: ["Microservices Architecture", "Real-time Inventory Sync", "Redis Caching Layer", "Payment Webhook Handling"],
-      github: "#",
-      live: "#",
-      category: "Full-Stack",
+      title: "NFT Page",
+      description: "Modern and responsive NFT landing page showcasing digital collectibles with elegant design and smooth animations. Features a clean interface with card-based layouts, hover effects, and optimized performance for seamless user experience across all devices.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
+      features: ["Responsive Layout", "Modern UI/UX", "Smooth Animations", "Cross-browser Compatible"],
+      github: "https://github.com/farva-ilyas/NFT-page",
+      live: "https://farva-ilyas.github.io/NFT-page/",
+      category: "Frontend",
+      icon: "🎨"
+    },
+    {
+      title: "Fashi E-Commerce",
+      description: "Professional e-commerce website for fashion and lifestyle products with modern design and intuitive user interface. Features product showcases, shopping cart functionality, responsive layouts, and smooth navigation for enhanced shopping experience across all devices.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Responsive Design"],
+      features: ["Product Catalog", "Shopping Cart", "Responsive Design", "Modern UI/UX"],
+      github: "https://github.com/farva-ilyas/Fashi",
+      live: "https://farva-ilyas.github.io/Fashi/",
+      category: "Frontend",
+      icon: "🛍️"
+    },
+    {
+      title: "Ella-Mart E-Commerce",
+      description: "Comprehensive online shopping platform featuring a wide range of products with modern e-commerce functionality. Built with clean design principles, intuitive navigation, product filtering, and responsive layout optimized for seamless shopping experience on all devices.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Responsive Design"],
+      features: ["Product Filtering", "Shopping Interface", "Responsive Layout", "User-Friendly Navigation"],
+      github: "https://github.com/farva-ilyas/Ella-Mart",
+      live: "https://farva-ilyas.github.io/Ella-Mart/",
+      category: "Frontend",
       icon: "🛒"
     },
     {
-      title: "Real-Time Collaboration Platform",
-      description: "Built WebSocket-based messaging system with Socket.io clustering for horizontal scaling. Features include room-based chat, presence detection, message persistence with MongoDB, file uploads to AWS S3, and comprehensive error recovery mechanisms ensuring 99.9% uptime.",
-      tech: ["React", "Node.js", "Socket.io", "MongoDB", "Redis", "AWS S3", "JWT"],
-      features: ["WebSocket Clustering", "Presence Detection", "Message Persistence", "Auto-Reconnection Logic"],
-      github: "#",
-      live: "#",
-      category: "Real-time",
-      icon: "💬"
+      title: "Neo-Reach",
+      description: "Modern and professional business website showcasing services and solutions with contemporary design. Features clean layouts, smooth scrolling, interactive elements, and fully responsive design to deliver an engaging user experience across all platforms and devices.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
+      features: ["Modern Design", "Smooth Scrolling", "Interactive Elements", "Fully Responsive"],
+      github: "https://github.com/farva-ilyas/Neo-Reach",
+      live: "https://farva-ilyas.github.io/Neo-Reach/",
+      category: "Frontend",
+      icon: "🚀"
     },
     {
-      title: "Social Network with Feed Algorithm",
-      description: "Developed social platform with custom feed algorithm using aggregation pipelines. Implemented infinite scroll with cursor-based pagination, real-time notifications via Socket.io, image optimization pipeline, and role-based access control with JWT refresh tokens.",
-      tech: ["React", "Node.js", "MongoDB", "Socket.io", "Sharp", "JWT", "Redis"],
-      features: ["Custom Feed Algorithm", "Cursor Pagination", "Image Processing Pipeline", "Real-time Notifications"],
-      github: "#",
-      live: "#",
-      category: "Social",
-      icon: "📱"
+      title: "Designer Home",
+      description: "Elegant interior design and home decor website featuring stunning visual presentations and creative layouts. Showcases design portfolios, services, and inspiration with beautiful imagery, smooth transitions, and responsive design for optimal viewing on any device.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
+      features: ["Visual Portfolio", "Creative Layouts", "Smooth Transitions", "Responsive Design"],
+      github: "https://github.com/farva-ilyas/Designer-Home",
+      live: "https://farva-ilyas.github.io/Designer-Home/",
+      category: "Frontend",
+      icon: "🏠"
     },
     {
-      title: "Project Management Dashboard",
-      description: "Created Kanban-style task manager with drag-and-drop using React DnD. Features include team collaboration with role permissions, real-time updates via WebSockets, advanced filtering with MongoDB aggregation, and data visualization using Chart.js with custom hooks.",
-      tech: ["React", "Node.js", "MongoDB", "Express", "Redux", "Chart.js", "Socket.io"],
-      features: ["Drag-and-Drop Interface", "Real-time Collaboration", "Advanced Filtering", "Custom Analytics"],
-      github: "#",
-      live: "#",
-      category: "Productivity",
-      icon: "✅"
-    },
-    {
-      title: "Content Management System",
-      description: "Built headless CMS with rich text editor, markdown support, and custom field types. Implemented full-text search with MongoDB Atlas, image optimization pipeline, API versioning, comprehensive input validation, and role-based content workflows.",
-      tech: ["React", "Node.js", "MongoDB", "Express", "Quill", "JWT", "Sharp"],
-      features: ["Headless Architecture", "Full-text Search", "Custom Field Types", "API Versioning"],
-      github: "#",
-      live: "#",
-      category: "Content",
-      icon: "📝"
-    },
-    {
-      title: "API Gateway & Microservices",
-      description: "Designed API gateway with rate limiting, request validation, and service orchestration. Implemented circuit breaker pattern for fault tolerance, centralized logging with Winston, health check endpoints, and comprehensive API documentation with Swagger.",
-      tech: ["Node.js", "Express", "MongoDB", "Redis", "Docker", "JWT", "Winston"],
-      features: ["Rate Limiting", "Circuit Breaker Pattern", "Service Orchestration", "Health Monitoring"],
-      github: "#",
-      live: "#",
-      category: "Backend",
-      icon: "🔧"
+      title: "Bathroom Design",
+      description: "Professional bathroom design and renovation showcase website featuring modern bathroom concepts and solutions. Displays product galleries, design inspirations, and services with clean aesthetics, intuitive navigation, and fully responsive layout for all devices.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
+      features: ["Product Gallery", "Design Showcase", "Clean Aesthetics", "Responsive Layout"],
+      github: "https://github.com/farva-ilyas/Bathroom-Project",
+      live: "https://farva-ilyas.github.io/Bathroom-Project/",
+      category: "Frontend",
+      icon: "🚿"
     }
   ];
 
@@ -250,7 +221,6 @@ const Portfolio = () => {
         }}
       ></div>
       
-      <ControlPanel />
       <ScrollProgress />
       
       <nav className="fixed top-0 w-full z-40 bg-black/90 backdrop-blur-xl border-b border-gray-900/50 transition-all duration-500">
@@ -345,30 +315,10 @@ const Portfolio = () => {
           </div>
           
           <p className="text-sm md:text-base lg:text-lg mb-8 md:mb-12 text-gray-300 max-w-3xl mx-auto leading-relaxed px-4">
-            MERN Stack specialist with expertise in building enterprise-grade applications. Focused on clean architecture, 
-            API design, database optimization, and solving complex technical challenges with efficient, scalable solutions. 
-            Strong emphasis on error handling, debugging, and rapid adaptation to new technologies.
+            IT Graduate specializing in web development and data science. Currently pursuing an internship in web development, 
+            building responsive and dynamic websites with HTML, CSS, and JavaScript. Quick learner with a passion for creating 
+            impactful digital solutions and continuously improving through hands-on experience.
           </p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8 md:mb-12 px-4">
-            {[
-              { number: "2+", label: "Years", icon: "💼" },
-              { number: "15+", label: "Projects", icon: "🚀" },
-              { number: "100%", label: "Quality", icon: "⭐" },
-              { number: "24/7", label: "Available", icon: "🔧" }
-            ].map((stat, index) => (
-              <div 
-                key={index}
-                className="group bg-black/60 backdrop-blur-lg rounded-xl p-3 md:p-4 border border-gray-900/50 hover:border-gray-700/70 transition-all duration-500 cursor-pointer"
-              >
-                <div className="text-xl md:text-2xl mb-1 group-hover:scale-110 transition-transform duration-500">{stat.icon}</div>
-                <div className="text-xl md:text-2xl font-bold mb-0.5" style={{ color: themes[currentTheme].primary }}>
-                  {stat.number}
-                </div>
-                <div className="text-gray-400 text-xs">{stat.label}</div>
-              </div>
-            ))}
-          </div>
           
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-4">
             <a 
@@ -415,31 +365,33 @@ const Portfolio = () => {
           <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="space-y-5 md:space-y-6">
               <h3 className="text-xl md:text-2xl font-bold" style={{ color: themes[currentTheme].primary }}>
-                MERN Stack Engineer
+                Frontend Developer
               </h3>
               
               <div className="space-y-3 md:space-y-4 text-gray-300 leading-relaxed text-sm md:text-base">
                 <p>
-                  Specialized in building full-stack applications with MongoDB, Express.js, React, and Node.js. 
-                  My approach combines clean code architecture with performance optimization, focusing on 
-                  scalable solutions that handle real-world complexity.
+                  An IT graduate with a Bachelor's degree in Information Technology from Lahore Leads University, currently 
+                  applying for MSc in Information Systems and Digital Innovation. Passionate about web development, data 
+                  science, and digital transformation with a strong foundation in both technical and analytical skills.
                 </p>
                 
                 <p>
-                  Expert in error handling and debugging—I don't just write code that works, I write code that 
-                  fails gracefully and logs meaningfully. Whether it's race conditions in async operations, 
-                  memory leaks, or API edge cases, I identify and resolve issues efficiently.
+                  Experienced in frontend development with proficiency in HTML, CSS, and JavaScript for creating responsive 
+                  and user-friendly websites. Completed comprehensive training in Data Science using Python, with expertise 
+                  in NumPy and Matplotlib for data analysis and visualization. The upcoming MSc program will further enhance 
+                  knowledge in information systems, digital innovation strategies, and emerging technologies.
                 </p>
                 
                 <p>
-                  What differentiates my work is the ability to quickly understand new codebases, adapt to 
-                  different architectural patterns, and implement complex logic with clarity. I stay calm under 
-                  pressure and deliver production-ready code that teams can maintain and extend.
+                  A quick learner with excellent communication and problem-solving abilities, dedicated to delivering 
+                  high-quality results. Skilled in teamwork, technical documentation, and project management. Seeking 
+                  opportunities to contribute technical expertise to innovative projects while continuing professional 
+                  development through advanced studies.
                 </p>
               </div>
               
               <div className="flex flex-wrap gap-2 md:gap-3">
-                {['MERN Stack', 'API Design', 'Database Design', 'Error Handling', 'Clean Code'].map((skill, index) => (
+                {['HTML/CSS', 'JavaScript', 'React', 'Responsive Design', 'UI/UX'].map((skill, index) => (
                   <div 
                     key={index} 
                     className="px-3 md:px-4 py-1.5 md:py-2 rounded-lg border transition-transform duration-500 hover:scale-105 cursor-pointer text-xs md:text-sm"
@@ -463,10 +415,10 @@ const Portfolio = () => {
                 
                 <div className="space-y-4 md:space-y-5">
                   {[
-                    { icon: <Server className="w-4 h-4 md:w-5 md:h-5" />, title: "Backend Architecture", desc: "RESTful APIs, microservices, data modeling", level: 98 },
-                    { icon: <Bug className="w-4 h-4 md:w-5 md:h-5" />, title: "Debugging Expert", desc: "Error tracking, logging, performance profiling", level: 99 },
-                    { icon: <Database className="w-4 h-4 md:w-5 md:h-5" />, title: "Database Design", desc: "Schema optimization, indexing, aggregation", level: 97 },
-                    { icon: <Zap className="w-4 h-4 md:w-5 md:h-5" />, title: "Fast Learner", desc: "Quick code adaptation, new patterns", level: 98 }
+                    { icon: <Code className="w-4 h-4 md:w-5 md:h-5" />, title: "Modern Web Development", desc: "HTML5, CSS3, JavaScript, React", level: 95 },
+                    { icon: <Layers className="w-4 h-4 md:w-5 md:h-5" />, title: "Responsive Design", desc: "Mobile-first, cross-browser compatibility", level: 97 },
+                    { icon: <Zap className="w-4 h-4 md:w-5 md:h-5" />, title: "UI/UX Implementation", desc: "Pixel-perfect designs, smooth animations", level: 93 },
+                    { icon: <Gauge className="w-4 h-4 md:w-5 md:h-5" />, title: "Performance Optimization", desc: "Fast loading, optimized assets", level: 90 }
                   ].map((spec, index) => (
                     <div key={index} className="relative group">
                       <div className="flex items-start space-x-2 md:space-x-3 mb-2">
@@ -504,7 +456,7 @@ const Portfolio = () => {
       <section id="skills" className="py-16 md:py-24 bg-gradient-to-br from-gray-950/40 to-transparent px-4 transition-all duration-700">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">Tech Stack</h2>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">Skills & Technologies</h2>
             <div 
               className="w-20 h-1 mx-auto rounded-full"
               style={{ backgroundColor: themes[currentTheme].primary }}
@@ -513,18 +465,18 @@ const Portfolio = () => {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
             {[
-              { name: "React.js", level: 98, icon: "⚛️", category: "Frontend" },
-              { name: "Node.js", level: 97, icon: "🟢", category: "Backend" },
-              { name: "MongoDB", level: 96, icon: "🍃", category: "Database" },
-              { name: "Express.js", level: 98, icon: "🚀", category: "Framework" },
-              { name: "JavaScript", level: 99, icon: "💛", category: "Language" },
-              { name: "TypeScript", level: 92, icon: "🔷", category: "Language" },
-              { name: "Socket.io", level: 95, icon: "🔌", category: "Real-time" },
-              { name: "Redux", level: 93, icon: "💜", category: "State" },
-              { name: "REST APIs", level: 97, icon: "📡", category: "API" },
-              { name: "Git", level: 96, icon: "🔀", category: "Version" },
-              { name: "JWT", level: 95, icon: "🔐", category: "Auth" },
-              { name: "Redis", level: 91, icon: "🔴", category: "Cache" }
+              { name: "HTML5", level: 98, icon: "🟧", category: "Markup" },
+              { name: "CSS3", level: 97, icon: "🎨", category: "Styling" },
+              { name: "JavaScript", level: 95, icon: "💛", category: "Language" },
+              { name: "React.js", level: 90, icon: "⚛️", category: "Framework" },
+              { name: "Tailwind CSS", level: 93, icon: "🌊", category: "CSS Framework" },
+              { name: "Bootstrap", level: 92, icon: "🅱️", category: "CSS Framework" },
+              { name: "Responsive Design", level: 96, icon: "📱", category: "Design" },
+              { name: "Flexbox", level: 95, icon: "� ", category: "Layout" },
+              { name: "Grid Layout", level: 94, icon: "�", catoegory: "Layout" },
+              { name: "Git & GitHub", level: 91, icon: "🔀", category: "Version Control" },
+              { name: "Figma", level: 85, icon: "🎯", category: "Design Tool" },
+              { name: "UI/UX Design", level: 88, icon: "✨", category: "Design" }
             ].map((skill, index) => (
               <div 
                 key={index} 
@@ -631,63 +583,140 @@ const Portfolio = () => {
       <section id="experience" className="py-16 md:py-24 bg-gradient-to-br from-gray-950/40 to-transparent px-4 transition-all duration-700">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">Experience</h2>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">Education & Experience</h2>
             <div 
               className="w-20 h-1 mx-auto rounded-full"
               style={{ backgroundColor: themes[currentTheme].primary }}
             ></div>
           </div>
           
-          <div className="relative max-w-4xl mx-auto">
-            <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-0.5 h-full" style={{ backgroundColor: themes[currentTheme].primary, opacity: 0.3 }}></div>
-            
-            <div className="space-y-12 md:space-y-16">
+          <div className="mb-16">
+            <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center" style={{ color: themes[currentTheme].primary }}>
+              Experience
+            </h3>
+            <div className="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
               {[
                 {
-                  period: "2022 - Present",
-                  title: "MERN Stack Developer",
-                  company: "Freelance & Contract",
+                  period: "November 2024 - July 2025",
+                  title: "Web Developer Intern",
+                  company: "Web Devrs",
                   icon: <Briefcase className="w-5 h-5 md:w-6 md:h-6" />,
-                  description: "Architecting full-stack applications with MongoDB, Express, React, and Node.js. Specialized in building scalable APIs, optimizing database queries, implementing real-time features with WebSockets, and ensuring robust error handling across the entire stack.",
-                  achievements: ["15+ Production Apps", "Real-time Systems", "API Architecture", "Performance Optimization"]
+                  description: "Currently undertaking an internship in web development, focusing on designing and developing responsive and user-friendly websites. Proficient in HTML, CSS, and JavaScript to create dynamic web pages and enhance user experiences.",
+                  achievements: [
+                    "Collaborating with senior developers to implement website features and ensure cross-browser compatibility",
+                    "Writing clean, maintainable code for website layouts, styling, and interactivity",
+                    "Implementing best practices in web development for optimizing website performance",
+                    "Gaining hands-on experience in front-end development, contributing to dynamic websites",
+                    "Testing websites for usability, accessibility, and performance across various devices"
+                  ]
                 },
                 {
-                  period: "2021 - 2022",
-                  title: "Full-Stack Developer",
-                  company: "Various Projects",
+                  period: "2023",
+                  title: "Data Science Course",
+                  company: "Professional Development",
                   icon: <Code className="w-5 h-5 md:w-6 md:h-6" />,
-                  description: "Developed responsive React applications with complex state management and RESTful API integration. Focused on component architecture, code reusability, performance optimization, and implementing best practices for maintainable codebases.",
-                  achievements: ["Component Libraries", "State Management", "API Integration", "Clean Architecture"]
+                  description: "Completed comprehensive Data Science course using Python. Gained proficiency in NumPy and Matplotlib for data analysis and visualization. Applied technical knowledge to data-driven projects with focus on analytical problem-solving.",
+                  achievements: ["Python Programming", "Data Analysis", "Data Visualization", "NumPy & Matplotlib"]
                 }
               ].map((exp, index) => (
-                <div key={index} className="relative flex items-start md:items-center">
-                  <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-3 h-3 md:w-4 md:h-4 rounded-full border-4 border-gray-900 z-10" style={{ backgroundColor: themes[currentTheme].primary }}></div>
-                  
-                  <div className={`w-full pl-12 md:pl-0 ${index % 2 === 0 ? 'md:pr-[calc(50%+2rem)]' : 'md:pl-[calc(50%+2rem)]'}`}>
-                    <div className="bg-black/70 rounded-2xl p-5 md:p-6 backdrop-blur-xl border border-gray-900/50 hover:border-gray-700/70 transition-all duration-500 group cursor-pointer">
-                      <div className="flex items-start md:items-center mb-3 gap-3">
-                        <div style={{ color: themes[currentTheme].primary }} className="flex-shrink-0">
-                          {exp.icon}
-                        </div>
-                        <div>
-                          <h3 className="text-base md:text-lg font-bold">{exp.title}</h3>
-                          <p className="text-xs md:text-sm text-gray-400">{exp.company} • {exp.period}</p>
-                        </div>
-                      </div>
-                      
-                      <p className="text-gray-300 leading-relaxed mb-4 text-xs md:text-sm">
-                        {exp.description}
-                      </p>
-                      
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {exp.achievements.map((achievement, achievementIndex) => (
-                          <div key={achievementIndex} className="flex items-center space-x-2 text-xs text-gray-400">
-                            <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: themes[currentTheme].primary }}></div>
-                            <span>{achievement}</span>
-                          </div>
-                        ))}
-                      </div>
+                <div key={index} className="bg-black/70 rounded-2xl p-5 md:p-6 backdrop-blur-xl border border-gray-900/50 hover:border-gray-700/70 transition-all duration-500 hover:scale-105 cursor-pointer">
+                  <div className="flex items-start mb-3 gap-3">
+                    <div style={{ color: themes[currentTheme].primary }} className="flex-shrink-0">
+                      {exp.icon}
                     </div>
+                    <div className="flex-1">
+                      <h3 className="text-base md:text-lg font-bold">{exp.title}</h3>
+                      <p className="text-xs md:text-sm text-gray-400">{exp.company}</p>
+                      <p className="text-xs text-gray-500">{exp.period}</p>
+                    </div>
+                  </div>
+                  
+                  <p className="text-gray-300 leading-relaxed mb-4 text-xs md:text-sm">
+                    {exp.description}
+                  </p>
+                  
+                  <div className="space-y-2">
+                    {exp.achievements.map((achievement, achievementIndex) => (
+                      <div key={achievementIndex} className="flex items-start space-x-2 text-xs text-gray-400">
+                        <div className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1.5" style={{ backgroundColor: themes[currentTheme].primary }}></div>
+                        <span>{achievement}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          <div className="mb-16">
+            <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center" style={{ color: themes[currentTheme].primary }}>
+              Education
+            </h3>
+            <div className="grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+              <div className="bg-black/70 rounded-2xl p-5 md:p-6 backdrop-blur-xl border border-gray-900/50 hover:border-gray-700/70 transition-all duration-500 hover:scale-105 cursor-pointer">
+                <div className="flex items-start gap-3 mb-3">
+                  <div style={{ color: themes[currentTheme].primary }}>
+                    <Briefcase className="w-5 h-5 md:w-6 md:h-6" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="text-base md:text-lg font-bold">MSc Information Systems & Digital Innovation</h4>
+                    <p className="text-xs md:text-sm text-gray-400">Currently Applying</p>
+                    <p className="text-xs text-gray-500 mt-2">Focus: Digital transformation, information systems management, data analytics, emerging technologies, and innovation strategies for business growth</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-black/70 rounded-2xl p-5 md:p-6 backdrop-blur-xl border border-gray-900/50 hover:border-gray-700/70 transition-all duration-500 hover:scale-105 cursor-pointer">
+                <div className="flex items-start gap-3 mb-3">
+                  <div style={{ color: themes[currentTheme].primary }}>
+                    <Briefcase className="w-5 h-5 md:w-6 md:h-6" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="text-base md:text-lg font-bold">Bachelor of Sciences in Information Technology</h4>
+                    <p className="text-xs md:text-sm text-gray-400">Computer Science</p>
+                    <p className="text-xs md:text-sm text-gray-400">Lahore Leads University, Lahore</p>
+                    <p className="text-xs text-gray-500">November 2020 - May 2024 • CGPA: 3.39</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-black/70 rounded-2xl p-5 md:p-6 backdrop-blur-xl border border-gray-900/50 hover:border-gray-700/70 transition-all duration-500 hover:scale-105 cursor-pointer">
+                <div className="flex items-start gap-3 mb-3">
+                  <div style={{ color: themes[currentTheme].primary }}>
+                    <Briefcase className="w-5 h-5 md:w-6 md:h-6" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="text-base md:text-lg font-bold">FSC Pre-medical</h4>
+                    <p className="text-xs md:text-sm text-gray-400">Punjab Group of Colleges, Lahore</p>
+                    <p className="text-xs text-gray-500">June 2019 • Grade: C</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center" style={{ color: themes[currentTheme].primary }}>
+              Strengths & Expertise
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+              {[
+                "Communication",
+                "Multitasking Abilities",
+                "Team Leadership",
+                "Teamwork & Collaboration",
+                "Technical Documentation",
+                "Problem-solving",
+                "Client Relationship Management",
+                "Project Management"
+              ].map((strength, index) => (
+                <div 
+                  key={index}
+                  className="bg-black/70 rounded-xl p-4 backdrop-blur-xl border border-gray-900/50 hover:border-gray-700/70 transition-all duration-500 hover:scale-105 cursor-pointer text-center"
+                >
+                  <div className="flex items-center justify-center gap-2">
+                    <CheckCircle size={16} style={{ color: themes[currentTheme].primary }} />
+                    <span className="text-xs md:text-sm font-medium">{strength}</span>
                   </div>
                 </div>
               ))}
@@ -715,16 +744,18 @@ const Portfolio = () => {
                 
                 <div className="space-y-3 md:space-y-4 text-gray-300 leading-relaxed text-sm md:text-base">
                   <p>
-                    Need a MERN stack developer who writes clean, scalable code? I'm available for freelance 
-                    projects and ready to solve complex technical challenges with efficient solutions.
+                    Currently seeking opportunities in web development and digital innovation while pursuing MSc in 
+                    Information Systems and Digital Innovation. Available for freelance projects, internships, and 
+                    full-time positions. Let's collaborate to create beautiful, responsive websites and innovative 
+                    digital solutions with clean, modern code.
                   </p>
                 </div>
               </div>
               
               <div className="space-y-3 md:space-y-4">
                 {[
-                  { icon: <Mail className="w-5 h-5 md:w-6 md:h-6" />, label: "Email", value: "farva.ilyas@gmail.com", action: "mailto:farva.ilyas@gmail.com" },
-                  { icon: <Phone className="w-5 h-5 md:w-6 md:h-6" />, label: "Phone", value: "+92 300 1234567", action: "tel:+923001234567" },
+                  { icon: <Mail className="w-5 h-5 md:w-6 md:h-6" />, label: "Email", value: "farwa.ilyas2000@gmail.com", action: "mailto:farwa.ilyas2000@gmail.com" },
+                  { icon: <Phone className="w-5 h-5 md:w-6 md:h-6" />, label: "Phone", value: "+92 3454576591", action: "tel:+923454576591" },
                   { icon: <MapPin className="w-5 h-5 md:w-6 md:h-6" />, label: "Location", value: "Lahore, Pakistan", action: "#" }
                 ].map((contact, index) => (
                   <a 
@@ -743,9 +774,9 @@ const Portfolio = () => {
               
               <div className="flex space-x-3 md:space-x-4">
                 {[
-                  { icon: <Github className="w-5 h-5 md:w-6 md:h-6" />, href: "https://github.com" },
-                  { icon: <Linkedin className="w-5 h-5 md:w-6 md:h-6" />, href: "https://linkedin.com" },
-                  { icon: <Mail className="w-5 h-5 md:w-6 md:h-6" />, href: "mailto:farva.ilyas@gmail.com" }
+                  { icon: <Github className="w-5 h-5 md:w-6 md:h-6" />, href: "https://github.com/farva-ilyas" },
+                  { icon: <Linkedin className="w-5 h-5 md:w-6 md:h-6" />, href: "https://www.linkedin.com/in/farwa-ilyas-463621209" },
+                  { icon: <Mail className="w-5 h-5 md:w-6 md:h-6" />, href: "mailto:farwa.ilyas2000@gmail.com" }
                 ].map((social, index) => (
                   <a 
                     key={index} 
@@ -835,7 +866,7 @@ const Portfolio = () => {
                 Farva Ilyas
               </h3>
               <p className="text-gray-400 leading-relaxed text-xs md:text-sm">
-                MERN Stack Developer specializing in scalable, high-performance applications with clean architecture.
+                Frontend Developer specializing in responsive, user-friendly web interfaces with modern design and clean code.
               </p>
             </div>
             
@@ -853,11 +884,11 @@ const Portfolio = () => {
             <div>
               <h4 className="text-xs md:text-sm font-bold text-white mb-3 md:mb-4 uppercase tracking-wider">Services</h4>
               <div className="space-y-1.5 md:space-y-2 text-gray-400 text-xs md:text-sm">
-                <div>Full-Stack Development</div>
-                <div>API Design & Development</div>
-                <div>Database Architecture</div>
-                <div>Real-time Applications</div>
-                <div>Technical Consulting</div>
+                <div>Frontend Development</div>
+                <div>Responsive Web Design</div>
+                <div>UI/UX Implementation</div>
+                <div>Website Optimization</div>
+                <div>Landing Pages</div>
               </div>
             </div>
           </div>
